@@ -56,5 +56,12 @@ Spring的事务抽象
     编程式事务：TransactionTemplate（TransactionCallback，TransactionCallbackWithoutResult）；PlatformTransactionManager（可以传入 
     TransactionDefinition进行定义）
     声明式事务：
+        基于注解的配置方式：开启事务注解的方式@EnableTransactionManagement  或  <tx:annotation-driven/>
+                         
+                         @Transactional（transactionManager，propagation，isolation，timeout，readOnly，怎么判断回滚）
+                         为类做了一个代理，需要调用代理类才可以去执行被代理类增强的方法；如果方法是在类的内部去做调用，意味着没有走代理方法
 
 Spring的JDBC异常抽象
+    Spring会将数据操作的异常转换为DataAccessException，无论使用何种数据访问方式，都能使用一样的异常
+    Spring是怎么认识那些错误码的？通过SQLErrorCodeSQLExceptionTranslator解析错误码
+    ErrorCode定义（org/springframework/jdbc/support/sql-error-codes.xml; Classpath下的sql-error-codes.xml）
