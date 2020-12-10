@@ -7,4 +7,54 @@
                          DataSourceTransactionManagerAutoConfiguration（配置DataSourceTransactionManager）
                          JdbcTemplateAutoConfiguration（配置JdbcTemplate）
 
-配置多数据源：不同数据源的配置要分开；关注每次使用的数据源（有多个DataSource时系统如何判断；），
+？配置多数据源：不同数据源的配置要分开；关注每次使用的数据源（有多个DataSource时系统如何判断；对应的设施（事务、ORM等）如何选择DataSource）
+    手工配置两组DataSource及相关内容
+    与Spring Boot协同工作  配置@Primary类型的Bean；排除Spring Boot的自动配置（DataSourceAutoConfiguration； 
+    DataSourceTransactionManagerAutoConfiguration；JdbcTemplateAutoConfiguration）
+
+好用的连接池：HikariCP  快-->字节码级别优化（很多方法通过JavaAssist生成）；大量小改进（用FastStatementList代替ArrayList；无锁集合ConcurrentBag；代理类的优化， 
+    比如用invokestatic代替了invokevirtual）
+    常用HikariCP配置参数：spring.datasource.hikari.maximumPoolSize=10
+                        spring.datasource.hikari.minimumIdle=10
+                        spring.datasource.hikari.idleTimeout=600000
+                        spring.datasource.hikari.connectionTimeout=30000
+                        spring.datasource.hikari.maxLifetime=1800000
+    Alibaba Druid: 详细的监控；ExceptionSorter，针对主流数据库的返回码都有支持；SQL防注入；内置加密配置；众多扩展点，方便进行定制
+    数据源配置： Filter配置 spring.datasource.druid.filters=stat,config,wall,log4j
+               密码加密 spring.datasource.password=<加密密码>； 
+               spring.datasource.druid.filter.config.enabled=true;spring.datasource.druid.filter.config.enabled=true;
+               spring.datasource.druid.connection-properties=config.decrypt=true;config.decrypt.key=<public-key>
+    SQL防注入：spring.datasource.druid.filter.wall.enabled=true;spring.datasource.druid.filter.wall.db-type=h2;
+              spring.datasource.druid.filter.wall.config.delete-allow=false;spring.datasource.druid.filter.wall.config.drop-table-allow=false
+
+
+通过Spring JDBC访问数据库
+    spring-jdbc：core，JdbcTemplate等相关核心接口和类；datasource，数据源相关的辅助类；object，将基本的JDBC操作封装成对象；support，错误码等其他辅助工具
+    常用的Bean注解：@Component；@Repository；@Service；@Controller；@RestController
+    建议：数据库的操作放在Repository定义的Bean中；业务的服务使用Service注解；Spring MVC使用Controller注解
+    简单的JDBC操作：JdbcTemplate（query，queryForObject，queryForList，update，execute）
+
+Spring的事务抽象
+    一致的事务模型
+    事务抽象的核心接口：PlatformTransactionManager（DataSourceTransactionManager，HibernateTransactionManager，JtaTransactionManager）
+                     TransactionDefinition（Propagation，Isolation，Timeout，Read-only status）
+    void commit(TransactionStatus status) throws TransactionException;
+    void rollback(TransactionStatus status) throws TransactionException;
+    TransactionStatus getTransaction(@Nullable TransactionDefinition definition) throws TransactionException;
+    事务传播特性
+    传播性                           值                          描述
+    PROPAGATION_REQUIRED             0                    当前有事务就用当前的，没有就用新的
+    PROPAGATION_SUPPORTS             1                    事务可有可无，不是必须的
+    PROPAGATION_MANDATORY            2                    当前一定要有事务，不然就抛异常
+    PROPAGATION_REQUIRES_NEW         3                    无论是否有事务，都起个新的事务
+    PROPAGATION_NOT_SUPPORTED        4                    不支持事务，按非事务方式运行
+    PROPAGATION_NEVER                5                    不支持事务，如果有事务则抛异常
+    PROPAGATION_NESTED               6                    如果有事务就在当前事务里再起一个事务，里面的事务有自己的属性，里面的事务回滚不会影响外面的事务
+
+    事务隔离特性
+    
+    编程式事务：TransactionTemplate（TransactionCallback，TransactionCallbackWithoutResult）；PlatformTransactionManager（可以传入 
+    TransactionDefinition进行定义）
+    声明式事务：
+
+Spring的JDBC异常抽象
