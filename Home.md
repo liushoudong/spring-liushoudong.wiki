@@ -65,3 +65,72 @@ Spring的JDBC异常抽象
     Spring会将数据操作的异常转换为DataAccessException，无论使用何种数据访问方式，都能使用一样的异常
     Spring是怎么认识那些错误码的？通过SQLErrorCodeSQLExceptionTranslator解析错误码
     ErrorCode定义（org/springframework/jdbc/support/sql-error-codes.xml; Classpath下的sql-error-codes.xml）
+
+Spring Data JPA
+    Hibernate:一款开源的对象关系映射（Object/Relational Mapping）框架，屏蔽了底层数据库的各种细节
+    JPA：Java Persistence API，JPA为对象关系映射提供了一种基于POJO的持久化模型，简化数据持久化代码的开发工作，为Java社区屏蔽不同持久化API的差异
+    
+    定义JPA的实体对象：使用注解
+    实体：@Entity、@MappedSuperclass；@Table(name)
+    主键：@Id  @GeneratedValue(strategy, generator); @SequenceGenerator(name, sequenceName)
+    映射：@Column(name, nullable, length, insertable, updatable); @JoinTable(name), @JoinColumn(name)
+    关系：@OneToOne, @OneToMany, @ManyToOne, @ManyToMany; @OrderBy
+
+    Project Lombok功能
+    @Getter/@Setter
+    @ToString
+    @NoArgsConstructor/@RequiredArgsConstructor/@AllArgsConstructor
+    @Data  
+    @Builder  
+    @Slf4j/@CommonsLog/@Log4j2
+
+    Repository
+    @EnableJpaRepositories
+    Repository
+
+    MyBatis:一款优秀的持久层框架；支持定制化SQL、存储过程和高级映射
+    
+NoSQL
+    通过Docker辅助开发
+    在Spring中访问MongoDB
+    在Spring中访问Redis
+    Redis的哨兵与集群模式
+    了解Spring的缓存抽象
+    
+数据访问
+    Project Reactor
+    通过Reactive的方式访问Redis
+    通过Reactive的方式访问MongoDB
+    通过Reactive的方式访问RDBMS
+    通过AOP打印数据访问层的摘要
+
+Spring MVC
+    Spring MVC Controller
+    Spring应用上下文
+    定义处理方法
+    Spring MVC中的视图解析机制
+    Spring MVC中的常用视图
+    静态资源与缓存
+    Spring MVC中的异常处理机制
+    Spring MVC的切入点
+
+访问Web资源
+    通过RestTemplate访问Web资源
+    RestTemplate的高阶用法
+    简单定制RestTemplate
+    通过WebClient访问Web资源
+    
+Web开发进阶
+    RESTful Web Service
+    HATEOAS
+    Spring Data REST
+    分布式环境中解决Session的问题
+    使用WebFlux代替Spring MVC
+    
+Spring Boot
+    Spring Boot的组成部分
+    自动配置的实现原理
+    起步依赖及其实现原理
+    Spring Boot的配置加载机制
+    理解配置背后的PropertySource抽象
+    
