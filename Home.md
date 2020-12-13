@@ -92,6 +92,9 @@ Spring Data JPA
     
 NoSQL
     通过Docker辅助开发
+        Docker常用命令  镜像相关docker pull <image>  docker search <image>
+                容器相关  docker run--把一个镜像运行起来变成一个容器; 
+                         docker start/stop <容器名>; docker ps <容器名>;
     在Spring中访问MongoDB
     在Spring中访问Redis
     Redis的哨兵与集群模式
