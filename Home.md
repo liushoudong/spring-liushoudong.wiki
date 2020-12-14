@@ -94,10 +94,17 @@ NoSQL
     通过Docker辅助开发
         Docker常用命令  镜像相关docker pull <image>  docker search <image>
                 容器相关  docker run--把一个镜像运行起来变成一个容器; 
-                         docker start/stop <容器名>; docker ps <容器名>;
+                         docker start/stop <容器名> 启动和停止容器的命令; docker ps <容器名>;
+                         docker run -d,后台运行容器；-e，设置环境变量；--expose/-p 宿主端口：容器端口；--name，指定容器名称；--link，链接不同容器；-v 宿主目 录：容器目录
+                
     在Spring中访问MongoDB
+
     在Spring中访问Redis
+        Spring对Redis的支持：Spring Data Redis  支持的客户端Jedis/Lettuce；RedisTemplate；Repository支持
+        Jedis不是线程安全的；通过JedisPool获得Jedis实例；直接使用Jedis中的方法
+    
     Redis的哨兵与集群模式
+        Redis Sentinel是Redis的一种高可用方案  监控、通知、自动故障转移、服务发现
     了解Spring的缓存抽象
     
 数据访问
