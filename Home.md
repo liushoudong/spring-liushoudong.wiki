@@ -100,9 +100,18 @@ NoSQL
     在Spring中访问MongoDB
 
     在Spring中访问Redis
-        Spring对Redis的支持：Spring Data Redis  支持的客户端Jedis/Lettuce；RedisTemplate；Repository支持
+        Spring对Redis的支持：Spring Data Redis  ==>  支持的客户端Jedis/Lettuce；RedisTemplate；Repository支持
+        Jedis客户端的简单使用
         Jedis不是线程安全的；通过JedisPool获得Jedis实例；直接使用Jedis中的方法
-    
+        @Bean
+        @ConfigurationProperties("redis")
+        public JedisPoolConfig jedisPoolConfig(){
+               return new JedisPoolConfig();
+        }
+        @Bean(destroyMethod = "close")
+        public JedisPool jedisPool(@Value("${redis.host}") String host) {
+               return new JedisPool(jedisPoolConfig(), host);
+        }
     Redis的哨兵与集群模式
         Redis Sentinel是Redis的一种高可用方案  监控、通知、自动故障转移、服务发现
     了解Spring的缓存抽象
