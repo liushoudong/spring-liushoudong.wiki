@@ -118,6 +118,13 @@ NoSQL
     
 数据访问
     Project Reactor
+        在计算机中，响应式编程或反应式编程（Reactive Programming）是一种面向数据流和变化传播的编程范式。这意味着可以在编程语言中很方便地表达静态或动态的数据流，而相关的计算模型会自动将变化的值通过数据流进行传播
+        Reactive Stream
+        一些核心的概念：
+        Operators-Publisher/Subscriber-->（Nothing Happens Until You subscribe(); Flux[0..N]-onNext()、onComplete()、onError(); Mono[0..1] - onNext()、onComplete()、onError()）
+        Backpressure-->Subscription; onRequest()、onCancel()、onDispose()
+        线程调度Schedulers-->immediate()/single()/newSingle();elastic()/parallel()/newParallel()
+        错误处理-->onError/onErrorReturn/onErrorResume; doOnError/doFinally
     通过Reactive的方式访问Redis
     通过Reactive的方式访问MongoDB
     通过Reactive的方式访问RDBMS
