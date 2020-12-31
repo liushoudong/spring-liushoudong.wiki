@@ -132,7 +132,34 @@ NoSQL
 
 Spring MVC
     Spring MVC Controller
+        认识Spring MVC 
+            DispatcherServlet  所有请求的入口
+                Controller:定义了每个请求的处理逻辑
+                xxxResolver
+                    ViewResolver
+                    HandlerExceptionResolver
+                    MultipartResolver
+                HandlerMapping：请求映射到controller上面
+    
+    Spring MVC中的常用注解
+        @Controller
+          @RestController：结合了controller和responseBody
+        @RequestMapping：定义了controller处理哪些请求
+          @GetMapping / @PostMapping
+          @PutMapping / @DeleteMapping
+        @RequestBody / @ResponseBody / @ResponseStatus
+    
     Spring应用上下文
+        ApplicationContext
+            如果是需要对底层的bean做增强，需要将切面放到底层，在底层开启上下文增强
+            如果需要对底层和上层的bean都做增强，需要将切面放到底层，同时在底层和上层都开启上下文增强
+
+    请求的处理机制
+        DispatcherServlet
+            绑定一些Attribute：WebApplicationContext / LocaleResolver / ThemeResolver
+            处理Multipart：如果是，则将请求转为MultipartHttpServletRequest
+            Handler处理：如果找到对应Handler，执行Controller及前后置处理器逻辑
+            处理返回的Model，呈现视图
     定义处理方法
     Spring MVC中的视图解析机制
     Spring MVC中的常用视图
